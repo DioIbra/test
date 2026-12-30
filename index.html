@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose 3 — Asosiasi PropTech Indonesia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#F0F9FF',
+                        ink: '#0B1221',
+                        brandBlue: '#1D63FF',
+                        brandPurple: '#7C3AED',
+                        cyanTech: '#06B6D4',
+                        emeraldMint: '#10B981',
+                        softLav: '#F1EEFF',
+                        skyPop: '#E0F2FE',
+                        mintSoft: '#ECFDF5',
+                        butter: '#ECFEFF',
+                        peachSoft: '#EEF2FF',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            background-color: #F0F9FF;
+            color: #0B1221;
+            overflow-x: clip;
+            scroll-behavior: smooth;
+        }
+
+        /* Soft Fresh Cyan-Indigo Ambient Background */
+        .ambient-bg {
+            background-image:
+                radial-gradient(ellipse 72% 48% at 12% 4%, rgba(6, 182, 212, 0.12), transparent 60%),
+                radial-gradient(ellipse 68% 44% at 88% 10%, rgba(124, 58, 237, 0.10), transparent 60%),
+                radial-gradient(ellipse 55% 40% at 50% 95%, rgba(29, 99, 255, 0.08), transparent 60%);
+            background-attachment: fixed;
+        }
+
+        /* Brand Gradients with Fresh Cyan-Indigo Accent */
+        .brand-grad {
+            background: linear-gradient(135deg, #06B6D4 0%, #1D63FF 48%, #7C3AED 100%);
+        }
+        .brand-grad-text {
+            background: linear-gradient(135deg, #0891B2 0%, #1D63FF 48%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Soft Modern Cards & Buttons */
+        .soft-card {
+            border: 1px solid rgba(186, 230, 253, 0.75);
+            box-shadow: 0 10px 30px -14px rgba(11, 18, 33, 0.08);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease,
+                        border-color 0.28s ease;
+        }
+        .soft-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 22px 46px -18px rgba(6, 182, 212, 0.18);
+        }
+
+        .soft-btn {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+        }
+        .soft-btn:hover {
+            transform: translateY(-2px);
+        }
+        .soft-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Glass Floating Pill Navigation (No Hamburger ☰) */
+        .floating-pill {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(186, 230, 253, 0.9);
+            box-shadow: 0 12px 32px -14px rgba(11, 18, 33, 0.12);
+            transition: all 0.28s ease;
+        }
+        .floating-pill.scrolled {
+            background: rgba(255, 255, 255, 0.96);
+            border-color: rgba(6, 182, 212, 0.38);
+            box-shadow: 0 16px 40px -14px rgba(6, 182, 212, 0.18);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Smooth Marquee Ribbon */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Top Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            z-index: 100;
+            background: linear-gradient(90deg, #06B6D4 0%, #1D63FF 50%, #7C3AED 100%);
+        }
+
+        /* Smooth Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Org Chart Connectors */
+        .conn-v { width: 2px; background: linear-gradient(to bottom, #06B6D4, #7C3AED); }
+        .conn-h { height: 2px; background: linear-gradient(to right, #06B6D4, #7C3AED); }
+
+        /* Gentle Floating Badges */
+        @keyframes gentleBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-badge { animation: gentleBob 5s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-cream text-ink ambient-bg antialiased selection:bg-brandBlue/15 selection:text-brandBlue">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- ==================== FLOATING PILL NAVIGATION (NO ☰) ==================== -->
+    <div class="fixed top-4 left-0 right-0 z-50 px-3 sm:px-6 flex justify-center pointer-events-none">
+        <header id="floating-pill" class="floating-pill pointer-events-auto rounded-full px-3 sm:px-4 py-2 flex items-center gap-2 sm:gap-3.5 max-w-full">
+            <!-- Brand Logo -->
+            <a href="#top" onclick="showPage('home', '#top'); return false;" class="flex items-center gap-2 shrink-0 pl-1 group focus:outline-none">
+                <svg class="h-7 sm:h-8 w-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 60 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Asosiasi PropTech Indonesia">
+                    <defs>
+                        <linearGradient id="rose3NavGrad" x1="0" y1="80" x2="58" y2="6" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#1D63FF"/>
+                            <stop offset="100%" stop-color="#7C3AED"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M4 22L28 6V30L16 38V78L4 70V22Z" fill="url(#rose3NavGrad)"/>
+                    <path d="M32 6L56 22V70L44 78V54L32 46V6Z" fill="url(#rose3NavGrad)" fill-opacity="0.92"/>
+                    <path d="M22 40L36 49V69L22 60V40Z" fill="#FFFFFF" fill-opacity="0.96"/>
+                    <path d="M16 78L44 60V72L16 82V78Z" fill="url(#rose3NavGrad)" fill-opacity="0.72"/>
+                </svg>
+                <div class="hidden sm:flex flex-col leading-none">
+                    <span class="font-display font-bold text-[10px] tracking-[0.18em] text-slate-500">ASOSIASI</span>
+                    <span class="font-display font-extrabold text-xs tracking-[0.05em] brand-grad-text">PROPTECH ID</span>
+                </div>
+            </a>
+
+            <span class="hidden sm:block h-5 w-px bg-slate-200 shrink-0"></span>
+
+            <!-- Always-visible horizontal links (NO ☰) -->
+            <nav class="flex items-center gap-0.5 sm:gap-1 overflow-x-auto no-scrollbar text-xs sm:text-[13px] font-semibold text-slate-600">
+                <a href="#tentang" onclick="showPage('home', '#tentang'); return false;" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-slate-100 hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_vision">Visi</a>
+                <a href="#pilar" onclick="showPage('home', '#pilar'); return false;" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-slate-100 hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_pillars">Pilar</a>
+                <a href="#nilai" onclick="showPage('home', '#nilai'); return false;" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-slate-100 hover:text-ink transition-colors whitespace-nowrap">Values</a>
+                <a href="#strategi" onclick="showPage('home', '#strategi'); return false;" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-slate-100 hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_strategy">Strategi</a>
+                <a href="#struktur" id="nav-struktur" onclick="showPage('structure'); return false;" class="px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-slate-100 hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_structure">Struktur</a>
+            </nav>
+
+            <span class="h-5 w-px bg-slate-200 shrink-0"></span>
+
+            <!-- Language Toggle & CTA -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div class="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200/80" role="group" aria-label="Language Switcher">
+                    <button id="btn-id" onclick="setLanguage('id')" class="px-2 py-0.5 rounded-full text-[11px] font-bold transition-all bg-white text-ink shadow-sm">ID</button>
+                    <button id="btn-en" onclick="setLanguage('en')" class="px-2 py-0.5 rounded-full text-[11px] font-bold transition-all text-slate-500 hover:text-ink">EN</button>
+                </div>
+                <button onclick="openJoinModal('member')" class="px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold text-white brand-grad shadow-sm hover:opacity-95 active:scale-95 transition-all whitespace-nowrap" data-i18n="nav_cta">
+                    Gabung
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <!-- ==================== PAGE 1: BERANDA ==================== -->
+    <main id="page-home">
+
+        <!-- 1. HERO SECTION -->
+        <section id="top" class="relative pt-32 pb-12 sm:pt-40 sm:pb-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center relative">
+                <!-- Gentle Floating Pill Badges (Desktop) -->
+                <div class="hidden lg:flex float-badge items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-sm font-semibold text-xs text-slate-700 absolute left-0 top-10">
+                    <span>⚡</span> <span>AI-First Ecosystem</span>
+                </div>
+                <div class="hidden lg:flex float-badge items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200/90 shadow-sm font-semibold text-xs text-slate-700 absolute right-0 top-16" style="animation-delay: 1.5s;">
+                    <span>🌏</span> <span>Global → Indonesia</span>
+                </div>
+
+                <!-- Eyebrow Tag -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-sm text-[11px] font-semibold tracking-wider text-brandBlue uppercase mb-7 reveal">
+                    <span class="w-2 h-2 rounded-full brand-grad inline-block"></span>
+                    <span data-i18n="hero_badge">TITIK KUMPUL EKOSISTEM PROPTECH INDONESIA</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.1] text-ink reveal">
+                    <span data-i18n="hero_title_1">Gerbang Inovasi</span><br>
+                    <span class="inline-block my-1.5 px-4 sm:px-5 py-1 rounded-2xl bg-cyan-100/70 text-cyan-800 border border-cyan-200/80" data-i18n="hero_title_2">PropTech &amp; AI Global</span><br>
+                    <span class="brand-grad-text" data-i18n="hero_title_3">untuk Indonesia</span>
+                </h1>
+
+                <p class="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed reveal" data-i18n="hero_subtitle">
+                    Menghubungkan perusahaan teknologi properti dan AI dunia secara langsung dengan developer, broker, bank/investor, pemerintah, dan akademisi dalam satu ekosistem yang eksklusif, berkelas, dan terkurasi.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 reveal">
+                    <button onclick="openJoinModal('member')" class="w-full sm:w-auto px-8 py-3.5 rounded-full font-display font-bold text-sm sm:text-base text-white brand-grad soft-btn shadow-[0_12px_28px_-10px_rgba(29,99,255,0.45)] flex items-center justify-center gap-2">
+                        <span data-i18n="hero_cta_primary">Gabung Keanggotaan</span>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="showPage('structure')" class="w-full sm:w-auto px-8 py-3.5 rounded-full font-display font-bold text-sm sm:text-base text-ink bg-white border border-slate-200 shadow-sm soft-btn flex items-center justify-center gap-2 hover:bg-slate-50">
+                        <i data-lucide="users" class="w-5 h-5 text-brandBlue"></i>
+                        <span data-i18n="btn_view_structure">Lihat Struktur Organisasi</span>
+                    </button>
+                </div>
+
+                <!-- Calm 4-Column Stats Strip -->
+                <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto reveal">
+                    <div class="soft-card rounded-3xl bg-white p-5 text-center flex flex-col items-center justify-center">
+                        <div class="text-[11px] font-bold text-brandBlue uppercase tracking-wider" data-i18n="stat_lbl_1">Pilar</div>
+                        <div class="font-display text-3xl font-extrabold text-ink mt-1">7</div>
+                        <div class="text-xs font-medium text-slate-500 mt-0.5" data-i18n="stat_pillars">Tujuan &amp; Fungsi</div>
+                    </div>
+                    <div class="soft-card rounded-3xl bg-softLav p-5 text-center flex flex-col items-center justify-center">
+                        <div class="text-[11px] font-bold text-brandPurple uppercase tracking-wider" data-i18n="stat_lbl_2">Kode Etik</div>
+                        <div class="font-display text-xl sm:text-2xl font-extrabold text-ink mt-2 leading-none">T.R.U.S.T.E.D.</div>
+                        <div class="text-xs font-medium text-slate-600 mt-1" data-i18n="stat_values">Nilai Inti</div>
+                    </div>
+                    <div class="soft-card rounded-3xl bg-skyPop p-5 text-center flex flex-col items-center justify-center">
+                        <div class="text-[11px] font-bold text-brandBlue uppercase tracking-wider" data-i18n="stat_lbl_3">Fokus</div>
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-ink mt-1">AI Hub</div>
+                        <div class="text-xs font-medium text-slate-600 mt-0.5" data-i18n="stat_hub">Simpul Regional</div>
+                    </div>
+                    <div class="soft-card rounded-3xl bg-mintSoft p-5 text-center flex flex-col items-center justify-center border-emerald-200/70">
+                        <div class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider flex items-center justify-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emeraldMint inline-block"></span>
+                            <span data-i18n="stat_lbl_4">Keanggotaan</span>
+                        </div>
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-ink mt-1">Open</div>
+                        <div class="text-xs font-medium text-emerald-800/80 mt-0.5" data-i18n="stat_open">Member &amp; Mitra</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CLEAN HORIZONTAL MARQUEE -->
+        <div class="my-10 overflow-x-clip">
+            <div class="marquee-wrapper bg-white border-y border-sky-200/80 py-4">
+                <div class="marquee-track flex items-center gap-8 font-display font-bold text-xs sm:text-sm tracking-[0.18em] uppercase text-slate-500">
+                    <span>AI ADOPTION</span><span class="text-cyanTech">•</span>
+                    <span>BUSINESS MATCHING</span><span class="text-brandPurple">•</span>
+                    <span>PROPTECH SUMMIT</span><span class="text-cyanTech">•</span>
+                    <span>CERTIFICATION</span><span class="text-brandPurple">•</span>
+                    <span>PMA LEGALITY</span><span class="text-cyanTech">•</span>
+                    <span>POLICY PARTNER</span><span class="text-brandPurple">•</span>
+                    <span>T.R.U.S.T.E.D.</span><span class="text-cyanTech">•</span>
+                    <span>AI ADOPTION</span><span class="text-cyanTech">•</span>
+                    <span>BUSINESS MATCHING</span><span class="text-brandPurple">•</span>
+                    <span>PROPTECH SUMMIT</span><span class="text-cyanTech">•</span>
+                    <span>CERTIFICATION</span><span class="text-brandPurple">•</span>
+                    <span>PMA LEGALITY</span><span class="text-cyanTech">•</span>
+                    <span>POLICY PARTNER</span><span class="text-brandPurple">•</span>
+                    <span>T.R.U.S.T.E.D.</span><span class="text-cyanTech">•</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. INTERACTIVE SWITCHER: VISI & ARAH UTAMA -->
+        <section id="tentang" class="py-14 lg:py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8 reveal">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-skyPop text-brandBlue font-bold text-[11px] uppercase tracking-wider" data-i18n="vision_kicker">GAMBARAN BESAR</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-3 text-ink" data-i18n="vision_section_title">Visi &amp; Arah Utama</h2>
+                    </div>
+                    <!-- Tab Switcher -->
+                    <div class="inline-flex p-1 rounded-full bg-white border border-slate-200 shadow-sm gap-1 w-fit">
+                        <button id="vm-btn-visi" onclick="switchVisionTab('visi')" class="px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm transition-all brand-grad text-white shadow-sm" data-i18n="tab_vision">01. Visi</button>
+                        <button id="vm-btn-misi" onclick="switchVisionTab('misi')" class="px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100" data-i18n="tab_mission">02. Arah Utama</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Card -->
+                <div id="vm-poster" class="soft-card rounded-[2rem] bg-white p-7 sm:p-11 reveal"></div>
+            </div>
+        </section>
+
+        <!-- 4. SOFT COLOR-BLOCK BENTO: TUJUAN DAN FUNGSI -->
+        <section id="pilar" class="py-14 lg:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-skyPop text-brandBlue font-bold text-[11px] uppercase tracking-wider" data-i18n="pillars_eyebrow">7 PILAR UTAMA</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-3 text-ink" data-i18n="pillars_title">Tujuan dan Fungsi</h2>
+                    <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="pillars_subtitle">
+                        Tujuh peran utama kami dalam menghubungkan teknologi, pelaku industri, dan pemerintah agar ekosistem properti Indonesia tumbuh lebih cepat.
+                    </p>
+                </div>
+
+                <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE LETTER PICKER: NILAI ORGANISASI -->
+        <section id="nilai" class="py-14 lg:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="soft-card rounded-[2.25rem] bg-white p-7 sm:p-12 reveal">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9">
+                        <div>
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-softLav text-brandPurple font-bold text-[11px] uppercase tracking-wider" data-i18n="values_eyebrow">PRINSIP &amp; BUDAYA ORGANISASI</span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-3 text-ink" data-i18n="values_title">Nilai Organisasi</h2>
+                        </div>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-md leading-relaxed" data-i18n="values_subtitle">
+                            Klik tiap huruf di bawah untuk melihat prinsip yang kami pegang bersama agar ekosistem tetap terbuka, adil, dan saling menguatkan.
+                        </p>
+                    </div>
+
+                    <!-- Clickable T.R.U.S.T.E.D. Letter Chips -->
+                    <div id="trusted-letters" class="grid grid-cols-7 gap-2 sm:gap-3 mb-7"></div>
+
+                    <!-- Spotlight Card -->
+                    <div id="trusted-spotlight" class="rounded-3xl bg-cream border border-slate-200/80 p-6 sm:p-9 transition-all"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TABBED PLAYBOOK: STRATEGI & KOLABORASI -->
+        <section id="strategi" class="py-14 lg:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-softLav text-brandPurple font-bold text-[11px] uppercase tracking-wider" data-i18n="strategy_eyebrow">PETA JALAN &amp; EKSEKUSI</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-3 text-ink" data-i18n="strategy_title">Strategi &amp; Kolaborasi</h2>
+                    <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="strategy_subtitle">
+                        Langkah nyata kami menghadirkan teknologi global, membangun sinergi pemerintah, dan menciptakan nilai berkelanjutan bagi anggota.
+                    </p>
+                </div>
+
+                <!-- Tab Switcher -->
+                <div id="strategy-tabs" class="flex flex-wrap justify-center gap-2.5 mb-8 reveal"></div>
+
+                <!-- Active Playbook Panel -->
+                <div id="strategy-panel" class="soft-card rounded-[2rem] bg-white p-7 sm:p-11 reveal"></div>
+
+                <!-- Final CTA Banner -->
+                <div class="mt-12 rounded-[2rem] brand-grad text-white p-8 sm:p-12 text-center shadow-[0_24px_50px_-16px_rgba(29,99,255,0.35)] reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-white font-bold text-[11px] uppercase tracking-wider mb-4" data-i18n="cta_badge">Mari Berkolaborasi</span>
+                    <h3 class="font-display text-2xl sm:text-4xl font-extrabold max-w-2xl mx-auto leading-tight" data-i18n="cta_title">
+                        Siap Jadi Bagian dari Masa Depan Properti Indonesia?
+                    </h3>
+                    <p class="text-blue-100 mt-3 max-w-xl mx-auto text-sm sm:text-base leading-relaxed" data-i18n="cta_desc">
+                        Terbuka untuk perusahaan PropTech lokal &amp; internasional sebagai Member, serta developer, broker/agen, bank/investor, pemerintah, dan akademisi sebagai Mitra Strategis.
+                    </p>
+                    <div class="mt-7 flex flex-col sm:flex-row justify-center gap-3.5">
+                        <button onclick="openJoinModal('member')" class="px-7 py-3.5 rounded-full font-display font-bold text-sm text-brandBlue bg-white hover:bg-blue-50 transition-all shadow-sm soft-btn" data-i18n="cta_btn1">Daftar Member (PropTech)</button>
+                        <button onclick="openJoinModal('partner')" class="px-7 py-3.5 rounded-full font-display font-bold text-sm text-white bg-white/15 border border-white/30 hover:bg-white/25 transition-all soft-btn" data-i18n="cta_btn2">Daftar Mitra Strategis</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== PAGE 2: STRUKTUR ORGANISASI ==================== -->
+    <main id="page-structure" class="hidden pt-32 pb-24 sm:pt-36">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <button onclick="showPage('home', '#top')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm soft-btn font-display font-semibold text-xs sm:text-sm text-slate-700 mb-6">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span data-i18n="org_back">Kembali ke Beranda</span>
+                </button>
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-skyPop text-brandBlue font-bold text-[11px] uppercase tracking-wider mb-4" data-i18n="org_kicker">KEPENGURUSAN INTI • 7 PENGURUS</span>
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-ink" data-i18n="org_title">Struktur Organisasi</h1>
+                <p class="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed" data-i18n="org_subtitle">
+                    Susunan pengurus inti Asosiasi PropTech Indonesia yang menjalankan tata kelola, kolaborasi strategis, dan arah pengembangan ekosistem.
+                </p>
+
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <div class="inline-flex p-1 rounded-full bg-white border border-slate-200 shadow-sm">
+                        <button id="view-chart-btn" onclick="switchOrgView('chart')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 brand-grad text-white shadow-sm transition-all">
+                            <i data-lucide="git-fork" class="w-4 h-4"></i>
+                            <span data-i18n="view_chart">Bagan Hierarki</span>
+                        </button>
+                        <button id="view-grid-btn" onclick="switchOrgView('grid')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-600 hover:text-ink transition-all">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            <span data-i18n="view_grid">Daftar Pengurus</span>
+                        </button>
+                    </div>
+
+                    <button onclick="openEditModal()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white brand-grad shadow-sm soft-btn flex items-center gap-2">
+                        <i data-lucide="pencil-line" class="w-4 h-4"></i>
+                        <span data-i18n="btn_edit_names">Edit Nama Pengurus</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="org-hierarchy-view" class="mb-16"></div>
+            <div id="org-grid-view" class="hidden mb-16"></div>
+
+            <!-- Directory Table -->
+            <div class="soft-card rounded-[2rem] bg-white p-6 sm:p-9">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brandPurple" data-i18n="dir_kicker">Direktori Pengurus</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink" data-i18n="dir_title">Ringkasan Pengurus Inti</h2>
+                    </div>
+                    <span class="px-3.5 py-1.5 rounded-full bg-skyPop text-brandBlue font-bold text-xs w-fit" data-i18n="dir_count">7 Pengurus Inti</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                <th class="py-3 pr-4">No</th>
+                                <th class="py-3 px-4" data-i18n="dir_col_name">Nama</th>
+                                <th class="py-3 px-4" data-i18n="dir_col_role">Jabatan</th>
+                                <th class="py-3 pl-4 hidden md:table-cell" data-i18n="dir_col_focus">Fokus Peran</th>
+                            </tr>
+                        </thead>
+                        <tbody id="org-directory-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+                <div class="mt-6 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+                    <p data-i18n="helper_note">Anda dapat langsung mengubah nama ketujuh pengurus melalui tombol Edit Nama Pengurus. Perubahan tersimpan otomatis di browser Anda.</p>
+                    <button onclick="openJoinModal('member')" class="px-5 py-2.5 rounded-full font-semibold text-white brand-grad shadow-sm soft-btn shrink-0" data-i18n="nav_cta">Gabung</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-white py-12 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-white/10">
+                <div>
+                    <svg class="h-9 w-auto mb-3" viewBox="0 0 280 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Asosiasi PropTech Indonesia">
+                        <defs>
+                            <linearGradient id="rose3FooterGrad" x1="0" y1="80" x2="72" y2="8" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#3B82F6"/>
+                                <stop offset="100%" stop-color="#8B5CF6"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M4 22L28 6V30L16 38V78L4 70V22Z" fill="url(#rose3FooterGrad)"/>
+                        <path d="M32 6L56 22V70L44 78V54L32 46V6Z" fill="url(#rose3FooterGrad)" fill-opacity="0.92"/>
+                        <path d="M22 40L36 49V69L22 60V40Z" fill="#FFFFFF" fill-opacity="0.95"/>
+                        <path d="M16 78L44 60V72L16 82V78Z" fill="url(#rose3FooterGrad)" fill-opacity="0.72"/>
+                        <text x="68" y="28" fill="#CBD5E1" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="600" font-size="16" letter-spacing="0.28em">ASOSIASI</text>
+                        <text x="68" y="54" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="25" letter-spacing="0.06em">PROPTECH</text>
+                        <text x="69" y="75" fill="#A78BFA" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="14" letter-spacing="0.34em">INDONESIA</text>
+                    </svg>
+                    <p class="text-sm text-slate-300" data-i18n="footer_tagline">Titik kumpul ekosistem property technology Indonesia.</p>
+                </div>
+                <div class="flex flex-wrap gap-5 text-sm font-medium text-slate-300">
+                    <a href="#tentang" onclick="showPage('home', '#tentang'); return false;" class="hover:text-white transition-colors" data-i18n="nav_vision">Visi</a>
+                    <a href="#pilar" onclick="showPage('home', '#pilar'); return false;" class="hover:text-white transition-colors" data-i18n="nav_pillars">Pilar</a>
+                    <a href="#nilai" onclick="showPage('home', '#nilai'); return false;" class="hover:text-white transition-colors">Values</a>
+                    <a href="#strategi" onclick="showPage('home', '#strategi'); return false;" class="hover:text-white transition-colors" data-i18n="nav_strategy">Strategi</a>
+                    <a href="#struktur" onclick="showPage('structure'); return false;" class="hover:text-white transition-colors" data-i18n="nav_structure">Struktur</a>
+                </div>
+            </div>
+            <div class="pt-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-400">
+                <p class="max-w-2xl leading-relaxed" data-i18n="footer_disclaimer">
+                    Catatan: Nama "Asosiasi PropTech Indonesia" bersifat sementara, menunggu pengecekan ketersediaan nama badan hukum ke notaris/Kemenkumham.
+                </p>
+                <p class="shrink-0 font-medium text-slate-300">© 2026 Asosiasi PropTech Indonesia · Rose 3</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== QUICK EDIT OFFICER NAMES MODAL ==================== -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white border border-slate-200 shadow-2xl rounded-3xl max-w-xl w-full overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="p-6 pb-4 flex items-start justify-between border-b border-slate-100 shrink-0">
+                <div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-ink" data-i18n="edit_modal_title">Edit Nama Pengurus Inti</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="edit_modal_subtitle">Isi nama lengkap ketujuh pengurus di bawah ini. Perubahan langsung tampil dan tersimpan otomatis.</p>
+                </div>
+                <button onclick="closeEditModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-ink transition-colors" aria-label="Tutup">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="edit-names-form" onsubmit="saveOfficerNames(event)" class="p-6 space-y-3.5 overflow-y-auto">
+                <div id="edit-inputs-container" class="space-y-3.5"></div>
+                <div class="pt-4 flex flex-col sm:flex-row gap-3">
+                    <button type="submit" class="flex-1 py-3 rounded-xl font-display font-bold text-sm text-white brand-grad shadow-sm hover:opacity-95 transition-all" data-i18n="edit_save">Simpan Perubahan</button>
+                    <button type="button" onclick="resetOfficerNames()" class="px-5 py-3 rounded-xl font-display font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors" data-i18n="edit_reset">Reset Default</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MEMBERSHIP MODAL ==================== -->
+    <div id="join-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white border border-slate-200 shadow-2xl rounded-3xl max-w-lg w-full overflow-hidden">
+            <div class="p-6 pb-4 flex items-start justify-between border-b border-slate-100">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-ink" data-i18n="modal_title">Formulir Minat Bergabung</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="modal_subtitle">Pilih kategori dan lengkapi data untuk dihubungi tim kami.</p>
+                </div>
+                <button onclick="closeJoinModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-ink transition-colors" aria-label="Tutup">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="join-form" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" data-i18n="form_category">Kategori Keanggotaan</label>
+                    <select id="category-select" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/30 focus:border-brandBlue">
+                        <option value="member" data-i18n="opt_member">Member — Perusahaan PropTech (Lokal / Internasional)</option>
+                        <option value="partner" data-i18n="opt_partner">Mitra Strategis — Developer, Broker, Investor, Pemerintah, Akademisi</option>
+                    </select>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" data-i18n="form_name">Nama Lengkap</label>
+                        <input type="text" required placeholder="Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/30 focus:border-brandBlue">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" data-i18n="form_role">Jabatan</label>
+                        <input type="text" required placeholder="CEO / Director" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/30 focus:border-brandBlue">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" data-i18n="form_company">Nama Perusahaan / Instansi</label>
+                    <input type="text" required placeholder="PT Teknologi Properti Indonesia" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/30 focus:border-brandBlue">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" data-i18n="form_email">Email Kerja</label>
+                    <input type="email" required placeholder="nama@perusahaan.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/30 focus:border-brandBlue">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl font-display font-bold text-white brand-grad shadow-sm hover:opacity-95 transition-all mt-2" data-i18n="form_submit">
+                    Kirim Pendaftaran Minat
+                </button>
+            </form>
+
+            <div id="join-success" class="hidden p-8 text-center space-y-4">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                </div>
+                <h4 class="font-display text-2xl font-bold text-ink" data-i18n="success_title">Terima Kasih!</h4>
+                <p class="text-slate-600 text-sm leading-relaxed" data-i18n="success_body">
+                    Minat pendaftaran Anda telah kami terima. Tim Asosiasi PropTech Indonesia akan segera menghubungi Anda melalui email untuk informasi lebih lanjut.
+                </p>
+                <button onclick="closeJoinModal()" class="px-6 py-2.5 rounded-full text-sm font-semibold bg-ink text-white hover:bg-brandBlue transition-colors" data-i18n="success_close">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT: DATA, INTERACTIVITY, I18N ==================== -->
+    <script>
+        let currentLang = 'id';
+        let currentPage = 'home';
+        let currentOrgView = 'chart';
+        let activeVisionTab = 'visi';
+        let activeTrustedIdx = 0;
+        let activeStrategyIdx = 0;
+        const STORAGE_KEY = 'api_org_officer_names_rose3_v2';
+
+        const defaultNames = {
+            ketua: 'Rose',
+            wku: 'Bpk Sean',
+            sekjen: 'Ibu Marine',
+            bendum: 'Ibu Maria',
+            wajen1: 'Bang Fachry',
+            wajen2: 'Mr Illia',
+            wabendum: 'Bpk Edi'
+        };
+
+        let officerNames = loadOfficerNames();
+
+        function loadOfficerNames() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return { ...defaultNames, ...JSON.parse(raw) };
+            } catch (e) {
+                // Ignore storage errors
+            }
+            return { ...defaultNames };
+        }
+
+        function persistOfficerNames() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(officerNames));
+            } catch (e) {
+                // Ignore storage errors
+            }
+        }
+
+        const i18nData = {
+            id: {
+                nav_vision: 'Visi',
+                nav_pillars: 'Pilar',
+                nav_strategy: 'Strategi',
+                nav_structure: 'Struktur',
+                nav_cta: 'Gabung',
+                hero_badge: 'TITIK KUMPUL EKOSISTEM PROPTECH INDONESIA',
+                hero_title_1: 'Gerbang Inovasi',
+                hero_title_2: 'PropTech & AI Global',
+                hero_title_3: 'untuk Indonesia',
+                hero_subtitle: 'Menghubungkan perusahaan teknologi properti dan AI dunia secara langsung dengan developer, broker, bank/investor, pemerintah, dan akademisi dalam satu ekosistem yang eksklusif, berkelas, dan terkurasi.',
+                hero_cta_primary: 'Gabung Keanggotaan',
+                btn_view_structure: 'Lihat Struktur Organisasi',
+                stat_lbl_1: 'Pilar',
+                stat_pillars: 'Tujuan & Fungsi',
+                stat_lbl_2: 'Kode Etik',
+                stat_values: 'Nilai Inti',
+                stat_lbl_3: 'Fokus',
+                stat_hub: 'Simpul Regional',
+                stat_lbl_4: 'Keanggotaan',
+                stat_open: 'Member & Mitra',
+                vision_kicker: 'GAMBARAN BESAR',
+                vision_section_title: 'Visi & Arah Utama',
+                tab_vision: '01. Visi',
+                tab_mission: '02. Arah Utama',
+                vision_label: 'Visi Organisasi',
+                vision_title: 'Ekosistem Properti Digital Terbesar & Paling Berpengaruh',
+                vision_body: 'Menjadi asosiasi dan ekosistem properti digital terbesar, paling inovatif, dan paling berpengaruh di Indonesia, yang menghubungkan manusia, teknologi, bisnis, pendidikan, dan pemerintah untuk menciptakan industri properti yang profesional, berkelanjutan, dan berdaya saing global.',
+                mission_label: 'Arah Utama',
+                mission_title: 'Simpul Regional Penyerapan Teknologi & AI Dunia',
+                mission_body: 'Menjadikan Indonesia sebagai pintu masuk dan pusat penyerapan teknologi properti serta kecerdasan buatan (AI) dari perusahaan teknologi global melalui exhibition, forum kolaborasi, dan kemitraan strategis—sehingga Indonesia bukan sekadar pasar pasif, melainkan simpul regional yang aktif menarik inovasi dunia.',
+                pillars_eyebrow: '7 PILAR UTAMA',
+                pillars_title: 'Tujuan dan Fungsi',
+                pillars_subtitle: 'Tujuh peran utama kami dalam menghubungkan teknologi, pelaku industri, dan pemerintah agar ekosistem properti Indonesia tumbuh lebih cepat.',
+                values_eyebrow: 'PRINSIP & BUDAYA ORGANISASI',
+                values_title: 'Nilai Organisasi',
+                values_subtitle: 'Klik tiap huruf di bawah untuk melihat prinsip yang kami pegang bersama agar ekosistem tetap terbuka, adil, dan saling menguatkan.',
+                strategy_eyebrow: 'PETA JALAN & EKSEKUSI',
+                strategy_title: 'Strategi & Kolaborasi',
+                strategy_subtitle: 'Langkah nyata kami menghadirkan teknologi global, membangun sinergi pemerintah, dan menciptakan nilai berkelanjutan bagi anggota.',
+                cta_badge: 'Mari Berkolaborasi',
+                cta_title: 'Siap Jadi Bagian dari Masa Depan Properti Indonesia?',
+                cta_desc: 'Terbuka untuk perusahaan PropTech lokal & internasional sebagai Member, serta developer, broker/agen, bank/investor, pemerintah, dan akademisi sebagai Mitra Strategis.',
+                cta_btn1: 'Daftar Member (PropTech)',
+                cta_btn2: 'Daftar Mitra Strategis',
+                org_back: 'Kembali ke Beranda',
+                org_kicker: 'KEPENGURUSAN INTI • 7 PENGURUS',
+                org_title: 'Struktur Organisasi',
+                org_subtitle: 'Susunan pengurus inti Asosiasi PropTech Indonesia yang menjalankan tata kelola, kolaborasi strategis, dan arah pengembangan ekosistem.',
+                view_chart: 'Bagan Hierarki',
+                view_grid: 'Daftar Pengurus',
+                btn_edit_names: 'Edit Nama Pengurus',
+                dir_kicker: 'Direktori Pengurus',
+                dir_title: 'Ringkasan Pengurus Inti',
+                dir_count: '7 Pengurus Inti',
+                dir_col_name: 'Nama',
+                dir_col_role: 'Jabatan',
+                dir_col_focus: 'Fokus Peran',
+                helper_note: 'Anda dapat langsung mengubah nama ketujuh pengurus melalui tombol Edit Nama Pengurus. Perubahan tersimpan otomatis di browser Anda.',
+                edit_modal_title: 'Edit Nama Pengurus Inti',
+                edit_modal_subtitle: 'Isi nama lengkap ketujuh pengurus di bawah ini. Perubahan langsung tampil dan tersimpan otomatis.',
+                edit_save: 'Simpan Perubahan',
+                edit_reset: 'Reset Default',
+                footer_tagline: 'Titik kumpul ekosistem property technology Indonesia.',
+                footer_disclaimer: 'Catatan: Nama "Asosiasi PropTech Indonesia" bersifat sementara, menunggu pengecekan ketersediaan nama badan hukum ke notaris/Kemenkumham.',
+                modal_title: 'Formulir Minat Bergabung',
+                modal_subtitle: 'Pilih kategori dan lengkapi data untuk dihubungi tim kami.',
+                form_category: 'Kategori Keanggotaan',
+                opt_member: 'Member — Perusahaan PropTech (Lokal / Internasional)',
+                opt_partner: 'Mitra Strategis — Developer, Broker, Investor, Pemerintah, Akademisi',
+                form_name: 'Nama Lengkap',
+                form_role: 'Jabatan',
+                form_company: 'Nama Perusahaan / Instansi',
+                form_email: 'Email Kerja',
+                form_submit: 'Kirim Pendaftaran Minat',
+                success_title: 'Terima Kasih!',
+                success_body: 'Minat pendaftaran Anda telah kami terima. Tim Asosiasi PropTech Indonesia akan segera menghubungi Anda melalui email untuk informasi lebih lanjut.',
+                success_close: 'Tutup',
+                bento: [
+                    { num: '01', icon: 'network', title: 'Ecosystem Orchestrator', desc: 'Menghimpun pemilik & eksekutif PropTech lokal maupun internasional sebagai Member, sekaligus menjembatani mereka dengan developer, broker/agen, bank/investor, pemerintah, dan akademisi.', span: 'lg:col-span-7', bg: 'bg-skyPop' },
+                    { num: '02', icon: 'shield-check', title: 'Solusi Persoalan Nyata', desc: 'Menjawab tantangan pendanaan, kepastian regulasi, talenta digital, serta adopsi teknologi bagi pelaku industri konvensional.', span: 'lg:col-span-5', bg: 'bg-white' },
+                    { num: '03', icon: 'cpu', title: 'Akselerasi Digital & AI', desc: 'Mempercepat adopsi kecerdasan buatan (AI) di industri properti nasional dan membuka akses pasar Indonesia bagi perusahaan teknologi global.', span: 'lg:col-span-4', bg: 'bg-softLav' },
+                    { num: '04', icon: 'handshake', title: 'Business Matching Nyata', desc: 'Mempertemukan pelaku PropTech lokal dan global dengan developer, broker, investor, serta pemerintah untuk transaksi dan kolaborasi nyata.', span: 'lg:col-span-4', bg: 'bg-butter' },
+                    { num: '05', icon: 'landmark', title: 'Mitra Kebijakan Pemerintah', desc: 'Menjadi mitra strategis tepercaya dalam perumusan kebijakan sektor properti dan penyediaan data industri yang akurat & terintegrasi.', span: 'lg:col-span-4', bg: 'bg-mintSoft' },
+                    { num: '06', icon: 'award', title: 'Standar & Sertifikasi', desc: 'Mengembangkan standar profesional, sertifikasi kompetensi, dan tata kelola (governance) guna memperkuat kredibilitas industri.', span: 'lg:col-span-5', bg: 'bg-peachSoft' },
+                    { num: '07', icon: 'file-check-2', title: 'Pendampingan Legalitas & PMA', desc: 'Memfasilitasi kemudahan perizinan usaha dan struktur investasi (termasuk Penanaman Modal Asing / PMA) bagi perusahaan teknologi lokal maupun asing.', span: 'lg:col-span-7', bg: 'bg-ink text-white' }
+                ],
+                values: [
+                    { letter: 'T', tag: '01 / 07', name: 'Transparency', sub: 'Transparansi', desc: 'Tata kelola, keuangan, dan keputusan keanggotaan terbuka serta dapat dipertanggungjawabkan kepada setiap anggota.' },
+                    { letter: 'R', tag: '02 / 07', name: 'Respect', sub: 'Penghormatan', desc: 'Setiap anggota diperlakukan setara tanpa memandang ukuran perusahaan, senioritas, atau latar belakang.' },
+                    { letter: 'U', tag: '03 / 07', name: 'Unity Above Self-Interest', sub: 'Persatuan', desc: 'Mengutamakan kepentingan bersama ekosistem—bukan kepentingan pribadi, perusahaan, atau golongan tertentu.' },
+                    { letter: 'S', tag: '04 / 07', name: 'Service to the Ecosystem', sub: 'Pengabdian', desc: 'Asosiasi hadir untuk melayani anggotanya dan ekosistem PropTech secara luas, bukan kepentingannya sendiri.' },
+                    { letter: 'T', tag: '05 / 07', name: 'Technology-Forward', sub: 'Berorientasi Teknologi', desc: 'Menjadikan inovasi dan teknologi terkini sebagai identitas utama, bukan sekadar pelengkap.' },
+                    { letter: 'E', tag: '06 / 07', name: 'Ethics & Integrity', sub: 'Etika & Integritas', desc: 'Menjunjung tinggi kejujuran, profesionalisme, dan etika dalam setiap transaksi dan relasi.' },
+                    { letter: 'D', tag: '07 / 07', name: 'Depoliticized', sub: 'Non-Politik', desc: 'Bersikap netral secara politik dan tidak menjadi kendaraan partai, kandidat, atau golongan manapun.' }
+                ],
+                strategies: [
+                    {
+                        tab: '01. Exhibition & Event',
+                        color: 'bg-skyPop',
+                        title: 'Jalan Masuk Teknologi Global',
+                        desc: 'Alih-alih menunggu teknologi masuk sendiri, Asosiasi membuka jalannya—menghadirkan perusahaan teknologi dan AI global langsung ke pasar Indonesia.',
+                        items: [
+                            { icon: 'globe', title: 'PropTech Indonesia Summit', text: 'Exhibisi tahunan yang mengundang perusahaan AI & PropTech global memamerkan produk langsung.' },
+                            { icon: 'handshake', title: 'Business Matching', text: 'Mempertemukan startup teknologi asing dengan pelaku properti lokal untuk kolaborasi & uji coba.' },
+                            { icon: 'terminal', title: 'Workshop Hands-On AI', text: 'Pelatihan langsung penggunaan tools AI dari prinsipal teknologi, bukan sekadar teori.' },
+                            { icon: 'building-2', title: 'Fasilitasi Pemerintah', text: 'Pemerintah dilibatkan sebagai fasilitator kebijakan dan perizinan agar transfer teknologi lancar.' }
+                        ]
+                    },
+                    {
+                        tab: '02. Audiensi Pemerintah',
+                        color: 'bg-mintSoft',
+                        title: 'Enam Langkah Audiensi ke Pemerintah',
+                        desc: 'Pendekatan terstruktur untuk membangun kepercayaan, menghadirkan program percontohan bersama, dan menjadi rujukan data properti nasional.',
+                        steps: [
+                            { n: '1', t: 'Pemetaan', d: 'Identifikasi kementerian relevan: PKP, ATR/BPN, Kemendag, dan Pemda.' },
+                            { n: '2', t: 'Pendekatan Awal', d: 'Courtesy visit dengan jembatan asosiasi yang dikenal seperti REI/AREBI.' },
+                            { n: '3', t: 'Presentasi Grand Design', d: 'Menyampaikan visi, data pilot chapter, dan hasil awal sebagai bukti kredibilitas.' },
+                            { n: '4', t: 'Program Percontohan', d: 'Usulan exhibition teknologi & edukasi program rumah subsidi / 3 juta rumah.' },
+                            { n: '5', t: 'Penandatanganan MoU', d: 'Kerja sama resmi setelah program percontohan menunjukkan hasil nyata.' },
+                            { n: '6', t: 'Keterlibatan Berkelanjutan', d: 'Masuk forum kebijakan nasional dan menjadi rujukan data industri.' }
+                        ]
+                    },
+                    {
+                        tab: '03. Model Member',
+                        color: 'bg-softLav',
+                        title: 'Edukasi Dulu, Akses Jadi Nilai, Kontribusi Mengikuti',
+                        desc: 'Lima tahap berkelanjutan dalam mengakuisisi anggota, memberikan manfaat nyata, dan memperkuat kemandirian organisasi.',
+                        flow: [
+                            { n: '01', t: 'Edukasi (Awareness & Trust)', d: 'Webinar, workshop, dan konten gratis membangun kepercayaan.' },
+                            { n: '02', t: 'Akses (Nilai Keanggotaan)', d: 'Co-broking, direktori mitra, dan sertifikasi resmi.' },
+                            { n: '03', t: 'Konversi (Kontribusi Anggota)', d: 'Pendaftaran dan iuran berjenjang sesuai kategori.' },
+                            { n: '04', t: 'Pendapatan Tambahan', d: 'Sertifikasi berbayar, sponsorship, expo, dan riset pasar.' },
+                            { n: '05', t: 'Retensi & Upgrade', d: 'Value baru berkelanjutan menjaga anggota aktif & naik jenjang.' }
+                        ]
+                    }
+                ],
+                officers: [
+                    { id: 'ketua', badge: 'KETUA', initials: 'KT', role: 'Ketua Umum', bg: 'bg-skyPop', focus: 'Memimpin arah strategis, visi organisasi, dan koordinasi utama ekosistem PropTech Indonesia.' },
+                    { id: 'wku', badge: 'WKU', initials: 'WK', role: 'Wakil Ketua Umum (Wku)', bg: 'bg-softLav', focus: 'Mendampingi Ketua dalam eksekusi program strategis, kemitraan lintas sektor, dan ekspansi anggota.' },
+                    { id: 'sekjen', badge: 'SEKJEN', initials: 'SJ', role: 'Sekretaris Jenderal (Sekjen)', bg: 'bg-mintSoft', focus: 'Mengelola tata kelola organisasi, administrasi kesekretariatan, dan koordinasi antar pengurus.' },
+                    { id: 'bendum', badge: 'BENDUM', initials: 'BD', role: 'Bendahara Umum (Bendum)', bg: 'bg-butter', focus: 'Bertanggung jawab atas manajemen keuangan, transparansi anggaran, dan akuntabilitas asosiasi.' },
+                    { id: 'wajen1', badge: 'WAJEN 1', initials: 'W1', role: 'Wakil Sekretaris Jenderal 1 (Wajen 1)', bg: 'bg-peachSoft', focus: 'Mendukung kesekretariatan pada koordinasi operasional, keanggotaan, dan program kolaborasi.' },
+                    { id: 'wajen2', badge: 'WAJEN 2', initials: 'W2', role: 'Wakil Sekretaris Jenderal 2 (Wajen 2)', bg: 'bg-skyPop', focus: 'Mendukung kesekretariatan pada kemitraan internasional, dokumentasi, dan inisiatif strategis.' },
+                    { id: 'wabendum', badge: 'WABENDUM', initials: 'WB', role: 'Wakil Bendahara Umum (Wabendum)', bg: 'bg-softLav', focus: 'Mendampingi Bendum dalam pencatatan transaksi, pelaporan keuangan, dan dukungan pendanaan.' }
+                ]
+            },
+            en: {
+                nav_vision: 'Vision',
+                nav_pillars: 'Pillars',
+                nav_strategy: 'Strategy',
+                nav_structure: 'Structure',
+                nav_cta: 'Join',
+                hero_badge: "THE GATHERING POINT FOR INDONESIA'S PROPTECH ECOSYSTEM",
+                hero_title_1: 'Gateway for Global',
+                hero_title_2: 'PropTech & AI',
+                hero_title_3: 'in Indonesia',
+                hero_subtitle: 'Connecting global property technology and AI companies directly with developers, brokers, banks/investors, government, and academia in one exclusive, curated, high-caliber ecosystem.',
+                hero_cta_primary: 'Join Membership',
+                btn_view_structure: 'View Organizational Structure',
+                stat_lbl_1: 'Pillars',
+                stat_pillars: 'Objectives & Functions',
+                stat_lbl_2: 'Code of Ethics',
+                stat_values: 'Core Values',
+                stat_lbl_3: 'Focus',
+                stat_hub: 'Regional Node',
+                stat_lbl_4: 'Membership',
+                stat_open: 'Member & Partner',
+                vision_kicker: 'THE BIG PICTURE',
+                vision_section_title: 'Vision & Core Direction',
+                tab_vision: '01. Vision',
+                tab_mission: '02. Core Direction',
+                vision_label: 'Organizational Vision',
+                vision_title: 'Largest & Most Influential Digital Property Ecosystem',
+                vision_body: "To become Indonesia's largest, most innovative, and most influential digital property association and ecosystem — connecting people, technology, business, education, and government to build a property industry that is professional, sustainable, and globally competitive.",
+                mission_label: 'Core Direction',
+                mission_title: 'Regional Node for Global Technology & AI Adoption',
+                mission_body: "Making Indonesia the entry point and absorption hub for property technology and Artificial Intelligence (AI) from global tech firms through exhibitions, collaboration forums, and strategic partnerships—turning Indonesia into an active regional innovation node.",
+                pillars_eyebrow: '7 CORE PILLARS',
+                pillars_title: 'Objectives and Functions',
+                pillars_subtitle: "Our seven core roles in connecting technology, industry players, and government so Indonesia's property ecosystem grows faster.",
+                values_eyebrow: 'ORGANIZATIONAL PRINCIPLES & CULTURE',
+                values_title: 'Organizational Values',
+                values_subtitle: 'Click each letter below to explore the principles we uphold together to keep the ecosystem open, fair, and mutually supportive.',
+                strategy_eyebrow: 'ROADMAP & EXECUTION',
+                strategy_title: 'Strategy & Collaboration',
+                strategy_subtitle: 'Concrete steps to bring global tech to Indonesia, build government synergy, and deliver lasting value to members.',
+                cta_badge: "Let's Collaborate",
+                cta_title: 'Ready to Be Part of Indonesian Property’s Future?',
+                cta_desc: 'Open to local & international PropTech companies as Members, and developers, brokers/agents, banks/investors, government, and academia as Strategic Partners.',
+                cta_btn1: 'Join as Member (PropTech)',
+                cta_btn2: 'Join as Strategic Partner',
+                org_back: 'Back to Home',
+                org_kicker: 'EXECUTIVE BOARD • 7 OFFICERS',
+                org_title: 'Organizational Structure',
+                org_subtitle: 'The executive board leading governance, strategic collaboration, and ecosystem growth for the Indonesia PropTech Association.',
+                view_chart: 'Hierarchy Chart',
+                view_grid: 'Card Grid',
+                btn_edit_names: 'Edit Officer Names',
+                dir_kicker: 'Board Directory',
+                dir_title: 'Core Leadership Summary',
+                dir_count: '7 Core Leaders',
+                dir_col_name: 'Name',
+                dir_col_role: 'Position',
+                dir_col_focus: 'Role Focus',
+                helper_note: 'You can directly update the names of all seven officers using the Edit Officer Names button. Changes are saved automatically in your browser.',
+                edit_modal_title: 'Edit Executive Board Names',
+                edit_modal_subtitle: 'Enter the full names for all seven officers below. Updates appear immediately and are saved automatically.',
+                edit_save: 'Save Changes',
+                edit_reset: 'Reset Default',
+                footer_tagline: "The gathering point for Indonesia's property technology ecosystem.",
+                footer_disclaimer: 'Note: The name "Asosiasi PropTech Indonesia" / "Indonesia PropTech Association" is provisional, pending a legal-entity name availability check with the notary / Kemenkumham.',
+                modal_title: 'Membership Interest Form',
+                modal_subtitle: 'Select your category and complete the details for our team to reach out.',
+                form_category: 'Membership Category',
+                opt_member: 'Member — PropTech Company (Local / International)',
+                opt_partner: 'Strategic Partner — Developer, Broker, Investor, Government, Academia',
+                form_name: 'Full Name',
+                form_role: 'Job Title',
+                form_company: 'Company / Institution Name',
+                form_email: 'Work Email',
+                form_submit: 'Submit Application',
+                success_title: 'Thank You!',
+                success_body: 'We have received your registration interest. Our team at Indonesia PropTech Association will contact you via email shortly.',
+                success_close: 'Close',
+                bento: [
+                    { num: '01', icon: 'network', title: 'Ecosystem Orchestrator', desc: "Uniting local and international PropTech owners & executives as Members, bridging them with developers, brokers/agents, banks/investors, government, and academia.", span: 'lg:col-span-7', bg: 'bg-skyPop' },
+                    { num: '02', icon: 'shield-check', title: 'Solving Real Pain Points', desc: 'Addressing funding access, regulatory certainty, digital talent, and technology adoption for conventional industry players.', span: 'lg:col-span-5', bg: 'bg-white' },
+                    { num: '03', icon: 'cpu', title: 'Digital & AI Acceleration', desc: "Accelerating AI adoption across the national property industry and opening Indonesia's market to global tech companies.", span: 'lg:col-span-4', bg: 'bg-softLav' },
+                    { num: '04', icon: 'handshake', title: 'Real Business Matching', desc: 'Connecting local and global PropTech players with developers, brokers, investors, and government for real collaboration & deals.', span: 'lg:col-span-4', bg: 'bg-butter' },
+                    { num: '05', icon: 'landmark', title: 'Government Policy Partner', desc: 'Serving as a trusted strategic partner in property sector policy formulation and providing accurate, integrated industry data.', span: 'lg:col-span-4', bg: 'bg-mintSoft' },
+                    { num: '06', icon: 'award', title: 'Standards & Certification', desc: 'Developing professional standards, competency certification, and governance to strengthen industry credibility.', span: 'lg:col-span-5', bg: 'bg-peachSoft' },
+                    { num: '07', icon: 'file-check-2', title: 'Legality & FDI (PMA) Support', desc: 'Facilitating business licensing and investment structuring (including Foreign Direct Investment / PMA) for local and foreign tech players.', span: 'lg:col-span-7', bg: 'bg-ink text-white' }
+                ],
+                values: [
+                    { letter: 'T', tag: '01 / 07', name: 'Transparency', sub: 'Open Governance', desc: 'Governance, finances, and membership decisions are conducted openly and remain accountable to every member.' },
+                    { letter: 'R', tag: '02 / 07', name: 'Respect', sub: 'Equal Treatment', desc: 'Every member is treated with equal respect regardless of company size, seniority, or background.' },
+                    { letter: 'U', tag: '03 / 07', name: 'Unity Above Self-Interest', sub: 'Collective Good', desc: 'Every decision serves the collective interest of the ecosystem—never personal or corporate agendas.' },
+                    { letter: 'S', tag: '04 / 07', name: 'Service to the Ecosystem', sub: 'Member-First', desc: 'The association exists to serve its members and the broader PropTech ecosystem, not itself.' },
+                    { letter: 'T', tag: '05 / 07', name: 'Technology-Forward', sub: 'Innovation Identity', desc: 'Embracing emerging technology and innovation as our core identity, not an afterthought.' },
+                    { letter: 'E', tag: '06 / 07', name: 'Ethics & Integrity', sub: 'Professional Conduct', desc: 'Upholding honesty, professionalism, and ethical conduct in every transaction and relationship.' },
+                    { letter: 'D', tag: '07 / 07', name: 'Depoliticized', sub: 'Non-Partisan', desc: 'Strictly non-partisan—never a platform or vehicle for any political party or candidate.' }
+                ],
+                strategies: [
+                    {
+                        tab: '01. Exhibition & Event',
+                        color: 'bg-skyPop',
+                        title: 'Gateway for Global Technology',
+                        desc: 'Instead of waiting for technology to arrive, the association opens the door—bringing global PropTech & AI firms directly to Indonesia.',
+                        items: [
+                            { icon: 'globe', title: 'PropTech Indonesia Summit', text: 'Annual exhibition inviting global AI & PropTech companies to showcase products live.' },
+                            { icon: 'handshake', title: 'Business Matching', text: 'Connecting foreign tech startups with local property players for pilots and deals.' },
+                            { icon: 'terminal', title: 'Hands-On AI Workshops', text: 'Direct practical training on AI tools from technology principals, beyond theory.' },
+                            { icon: 'building-2', title: 'Government Facilitation', text: 'Government involved as policy & licensing facilitator to ensure smooth tech transfer.' }
+                        ]
+                    },
+                    {
+                        tab: '02. Government Synergy',
+                        color: 'bg-mintSoft',
+                        title: 'Six Steps to Government Audience',
+                        desc: 'A structured approach to build trust, deliver joint pilot programs, and become a national property data reference.',
+                        steps: [
+                            { n: '1', t: 'Mapping', d: 'Identify relevant ministries: PKP, ATR/BPN, Ministry of Trade, and local governments.' },
+                            { n: '2', t: 'Initial Approach', d: 'Courtesy visits bridged through established associations like REI/AREBI.' },
+                            { n: '3', t: 'Grand Design Pitch', d: 'Present vision, pilot chapter data, and early results as credibility proof.' },
+                            { n: '4', t: 'Joint Pilot Program', d: 'Propose tech exhibitions & public education for subsidized / 3 million housing.' },
+                            { n: '5', t: 'MoU Signing', d: 'Formalize partnership after the pilot program demonstrates tangible impact.' },
+                            { n: '6', t: 'Ongoing Involvement', d: 'Join national policy forums and serve as an industry data reference.' }
+                        ]
+                    },
+                    {
+                        tab: '03. Member Model',
+                        color: 'bg-softLav',
+                        title: 'Educate First, Access Creates Value, Contribution Follows',
+                        desc: 'Five sustainable stages to acquire members, deliver real benefits, and strengthen organizational resilience.',
+                        flow: [
+                            { n: '01', t: 'Education (Awareness & Trust)', d: 'Free webinars, workshops, and content build trust.' },
+                            { n: '02', t: 'Access (Membership Value)', d: 'Co-broking, partner directory, and official certification.' },
+                            { n: '03', t: 'Conversion (Contribution)', d: 'Registration and tiered membership dues by category.' },
+                            { n: '04', t: 'Additional Revenue', d: 'Paid certification, sponsorship, expo, and market reports.' },
+                            { n: '05', t: 'Retention & Upgrade', d: 'Continuous new value keeps members active and upgrading.' }
+                        ]
+                    }
+                ],
+                officers: [
+                    { id: 'ketua', badge: 'CHAIRPERSON', initials: 'CP', role: 'Chairperson (Ketua Umum)', bg: 'bg-skyPop', focus: 'Leads strategic direction, organizational vision, and primary ecosystem coordination.' },
+                    { id: 'wku', badge: 'VICE CHAIR', initials: 'VC', role: 'Vice Chairperson (Wku)', bg: 'bg-softLav', focus: 'Supports the Chairperson in executing strategic programs, cross-sector partnerships, and growth.' },
+                    { id: 'sekjen', badge: 'SEC. GEN.', initials: 'SG', role: 'Secretary General (Sekjen)', bg: 'bg-mintSoft', focus: 'Oversees organizational governance, secretariat administration, and board coordination.' },
+                    { id: 'bendum', badge: 'TREASURER', initials: 'GT', role: 'General Treasurer (Bendum)', bg: 'bg-butter', focus: 'Responsible for financial management, budget transparency, and association accountability.' },
+                    { id: 'wajen1', badge: 'DEP. SEC. 1', initials: 'D1', role: 'Deputy Secretary General 1 (Wajen 1)', bg: 'bg-peachSoft', focus: 'Supports secretariat operations, membership coordination, and collaboration programs.' },
+                    { id: 'wajen2', badge: 'DEP. SEC. 2', initials: 'D2', role: 'Deputy Secretary General 2 (Wajen 2)', bg: 'bg-skyPop', focus: 'Supports international partnerships, documentation, and strategic secretariat initiatives.' },
+                    { id: 'wabendum', badge: 'DEP. TREAS.', initials: 'DT', role: 'Deputy Treasurer (Wabendum)', bg: 'bg-softLav', focus: 'Assists the Treasurer General in transaction records, financial reporting, and funding support.' }
+                ]
+            }
+        };
+
+        function getInitials(name, fallback) {
+            const cleaned = (name || '').trim();
+            if (!cleaned) return fallback;
+            const parts = cleaned.split(/\s+/).filter(Boolean);
+            if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function switchVisionTab(tab) {
+            activeVisionTab = tab;
+            const btnVisi = document.getElementById('vm-btn-visi');
+            const btnMisi = document.getElementById('vm-btn-misi');
+            const d = i18nData[currentLang];
+            const poster = document.getElementById('vm-poster');
+
+            if (tab === 'visi') {
+                btnVisi.className = 'px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm transition-all brand-grad text-white shadow-sm';
+                btnMisi.className = 'px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100';
+                poster.className = 'soft-card rounded-[2rem] bg-white p-7 sm:p-11 reveal is-visible';
+                poster.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-4 flex flex-col items-start">
+                            <span class="px-3.5 py-1 rounded-full bg-skyPop text-brandBlue font-bold text-[11px] uppercase tracking-wider">${d.vision_label}</span>
+                            <div class="mt-5 w-16 h-16 rounded-2xl brand-grad text-white shadow-md flex items-center justify-center">
+                                <i data-lucide="compass" class="w-8 h-8"></i>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-8">
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-tight mb-4">${d.vision_title}</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${d.vision_body}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                btnMisi.className = 'px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm transition-all brand-grad text-white shadow-sm';
+                btnVisi.className = 'px-5 py-2 rounded-full font-display font-bold text-xs sm:text-sm transition-all text-slate-600 hover:bg-slate-100';
+                poster.className = 'soft-card rounded-[2rem] bg-softLav p-7 sm:p-11 reveal is-visible';
+                poster.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-4 flex flex-col items-start">
+                            <span class="px-3.5 py-1 rounded-full bg-white text-brandPurple font-bold text-[11px] uppercase tracking-wider">${d.mission_label}</span>
+                            <div class="mt-5 w-16 h-16 rounded-2xl bg-white text-brandPurple shadow-sm flex items-center justify-center">
+                                <i data-lucide="sparkles" class="w-8 h-8"></i>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-8">
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-tight mb-4">${d.mission_title}</h3>
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">${d.mission_body}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function renderBentoGrid() {
+            const container = document.getElementById('bento-grid');
+            const items = i18nData[currentLang].bento;
+            container.innerHTML = items.map((item, idx) => {
+                const isDark = item.bg.includes('bg-ink');
+                return `
+                    <div class="soft-card rounded-[1.75rem] p-6 sm:p-8 flex flex-col justify-between reveal ${item.span} ${item.bg}" style="transition-delay: ${idx * 35}ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl ${isDark ? 'bg-white/15 text-white' : 'bg-white text-brandBlue shadow-sm'} flex items-center justify-center">
+                                    <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <span class="font-display text-sm font-bold ${isDark ? 'text-blue-300' : 'text-slate-400'}">${item.num}</span>
+                            </div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold mb-2.5 leading-snug">${item.title}</h3>
+                            <p class="${isDark ? 'text-slate-300' : 'text-slate-600'} text-sm sm:text-[15px] leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTrustedInteractive() {
+            const values = i18nData[currentLang].values;
+            document.getElementById('trusted-letters').innerHTML = values.map((v, idx) => {
+                const active = idx === activeTrustedIdx;
+                return `
+                    <button onclick="selectTrusted(${idx})" class="py-3 sm:py-4 rounded-2xl font-display font-extrabold text-lg sm:text-2xl border transition-all ${active ? 'brand-grad text-white border-transparent shadow-md -translate-y-0.5' : 'bg-cream text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-ink'}">
+                        ${v.letter}
+                    </button>
+                `;
+            }).join('');
+
+            const cur = values[activeTrustedIdx];
+            document.getElementById('trusted-spotlight').innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl brand-grad text-white shadow-md font-display text-3xl sm:text-4xl font-extrabold flex items-center justify-center shrink-0">
+                        ${cur.letter}
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brandPurple">${cur.tag} • ${cur.sub}</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-ink mt-1">${cur.name}</h3>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">${cur.desc}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectTrusted(idx) {
+            activeTrustedIdx = idx;
+            renderTrustedInteractive();
+        }
+
+        function renderStrategyTabs() {
+            const list = i18nData[currentLang].strategies;
+            document.getElementById('strategy-tabs').innerHTML = list.map((s, idx) => {
+                const active = idx === activeStrategyIdx;
+                return `
+                    <button onclick="selectStrategy(${idx})" class="px-5 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm soft-btn border ${active ? 'brand-grad text-white border-transparent shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+                        ${s.tab}
+                    </button>
+                `;
+            }).join('');
+
+            const cur = list[activeStrategyIdx];
+            let body = '';
+            if (cur.items) {
+                body = `
+                    <div class="grid sm:grid-cols-2 gap-4 mt-7">
+                        ${cur.items.map(it => `
+                            <div class="rounded-2xl ${cur.color} border border-slate-200/70 p-5">
+                                <div class="w-10 h-10 rounded-xl bg-white shadow-sm text-brandBlue flex items-center justify-center mb-3">
+                                    <i data-lucide="${it.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <h4 class="font-display font-bold text-ink text-base mb-1">${it.title}</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${it.text}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (cur.steps) {
+                body = `
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-7">
+                        ${cur.steps.map(st => `
+                            <div class="rounded-2xl ${cur.color} border border-slate-200/70 p-5">
+                                <span class="inline-flex w-8 h-8 rounded-full brand-grad text-white text-xs font-bold items-center justify-center mb-3">${st.n}</span>
+                                <h4 class="font-display font-bold text-ink text-base mb-1">${st.t}</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">${st.d}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (cur.flow) {
+                body = `
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mt-7">
+                        ${cur.flow.map(fl => `
+                            <div class="rounded-2xl ${cur.color} border border-slate-200/70 p-4 flex flex-col justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-brandPurple bg-white px-2.5 py-0.5 rounded-full shadow-sm">${fl.n}</span>
+                                    <h4 class="font-display font-bold text-ink text-sm mt-3 mb-1.5 leading-snug">${fl.t}</h4>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">${fl.d}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            document.getElementById('strategy-panel').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <span class="px-3.5 py-1 rounded-full ${cur.color} text-brandBlue font-bold text-xs">${cur.tab}</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-ink leading-tight">${cur.title}</h3>
+                <p class="text-slate-600 text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">${cur.desc}</p>
+                ${body}
+            `;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function selectStrategy(idx) {
+            activeStrategyIdx = idx;
+            renderStrategyTabs();
+        }
+
+        function createOfficerCard(officer, extraClass = '') {
+            const customName = (officerNames[officer.id] || '').trim() || '[Isi Nama]';
+            const avatarText = getInitials(customName, officer.initials);
+            const isKetua = officer.id === 'ketua';
+
+            return `
+                <div class="soft-card rounded-3xl ${isKetua ? 'bg-gradient-to-br from-blue-50 via-white to-violet-50 border-brandBlue/25' : 'bg-white'} p-6 ${isKetua ? 'sm:p-8' : ''} text-center flex flex-col items-center justify-between ${extraClass}">
+                    <div class="flex flex-col items-center w-full">
+                        <span class="px-3 py-1 rounded-full ${isKetua ? 'brand-grad text-white' : 'bg-slate-100 text-slate-600'} text-[10px] font-bold tracking-wider uppercase mb-4">
+                            ${officer.badge}
+                        </span>
+                        <div class="${isKetua ? 'w-16 h-16 text-xl brand-grad text-white shadow-md' : 'w-14 h-14 text-lg bg-skyPop text-brandBlue'} rounded-2xl font-display font-extrabold flex items-center justify-center mb-4">
+                            ${avatarText}
+                        </div>
+                        <h3 class="font-display ${isKetua ? 'text-2xl' : 'text-lg'} font-bold text-ink leading-snug">
+                            ${customName}
+                        </h3>
+                        <p class="text-xs font-semibold text-brandPurple mt-1">${officer.role}</p>
+                        <p class="text-xs text-slate-600 leading-relaxed mt-3 max-w-xs">${officer.focus}</p>
+                    </div>
+                    <button onclick="openEditModal('${officer.id}')" class="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold bg-slate-100 text-slate-600 px-3 py-1 rounded-full hover:bg-brandBlue hover:text-white transition-colors">
+                        <i data-lucide="edit-3" class="w-3 h-3"></i>
+                        <span>${currentLang === 'id' ? 'Ubah Nama' : 'Edit Name'}</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderOrgSection() {
+            const list = i18nData[currentLang].officers;
+            const map = Object.fromEntries(list.map(o => [o.id, o]));
+
+            document.getElementById('org-hierarchy-view').innerHTML = `
+                <div class="flex flex-col items-center">
+                    <div class="w-full max-w-md">${createOfficerCard(map.ketua)}</div>
+                    <div class="conn-v h-8 sm:h-10"></div>
+                    <div class="w-full max-w-sm">${createOfficerCard(map.wku)}</div>
+                    <div class="conn-v h-8 sm:h-10"></div>
+
+                    <div class="hidden lg:block w-[56%] relative">
+                        <div class="conn-h w-full"></div>
+                        <div class="conn-v h-8 absolute left-0 top-0"></div>
+                        <div class="conn-v h-8 absolute right-0 top-0"></div>
+                    </div>
+
+                    <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 lg:mt-8">
+                        <div class="flex flex-col items-center">
+                            <div class="w-full max-w-sm">${createOfficerCard(map.sekjen)}</div>
+                            <div class="conn-v h-8"></div>
+                            <div class="hidden sm:block w-[56%] relative">
+                                <div class="conn-h w-full"></div>
+                                <div class="conn-v h-7 absolute left-0 top-0"></div>
+                                <div class="conn-v h-7 absolute right-0 top-0"></div>
+                            </div>
+                            <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-5 sm:mt-7">
+                                ${createOfficerCard(map.wajen1, 'h-full')}
+                                ${createOfficerCard(map.wajen2, 'h-full')}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <div class="w-full max-w-sm">${createOfficerCard(map.bendum)}</div>
+                            <div class="conn-v h-8 lg:h-[60px]"></div>
+                            <div class="w-full max-w-sm">${createOfficerCard(map.wabendum, 'h-full')}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('org-grid-view').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${list.map((officer, idx) => `
+                        <div class="${idx === 0 ? 'sm:col-span-2 lg:col-span-3 max-w-xl mx-auto w-full' : ''}">
+                            ${createOfficerCard(officer, 'h-full')}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById('org-directory-body').innerHTML = list.map((officer, idx) => {
+                const name = (officerNames[officer.id] || '').trim() || '[Isi Nama]';
+                const monogram = getInitials(name, officer.initials);
+                return `
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="py-4 pr-4 font-semibold text-slate-400">0${idx + 1}</td>
+                        <td class="py-4 px-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl ${officer.bg} border border-slate-200 font-display font-bold text-xs text-ink flex items-center justify-center shrink-0">${monogram}</span>
+                                <span class="font-display font-bold text-ink whitespace-nowrap">${name}</span>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold whitespace-nowrap">${officer.role}</span>
+                        </td>
+                        <td class="py-4 pl-4 text-slate-600 hidden md:table-cell">${officer.focus}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function switchOrgView(view) {
+            currentOrgView = view;
+            const hierarchyEl = document.getElementById('org-hierarchy-view');
+            const gridEl = document.getElementById('org-grid-view');
+            const chartBtn = document.getElementById('view-chart-btn');
+            const gridBtn = document.getElementById('view-grid-btn');
+
+            if (view === 'chart') {
+                hierarchyEl.classList.remove('hidden');
+                gridEl.classList.add('hidden');
+                chartBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 brand-grad text-white shadow-sm transition-all';
+                gridBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-600 hover:text-ink transition-all';
+            } else {
+                hierarchyEl.classList.add('hidden');
+                gridEl.classList.remove('hidden');
+                gridBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 brand-grad text-white shadow-sm transition-all';
+                chartBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 text-slate-600 hover:text-ink transition-all';
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function showPage(page, hash) {
+            currentPage = page;
+            const homeEl = document.getElementById('page-home');
+            const structEl = document.getElementById('page-structure');
+            const navStruct = document.getElementById('nav-struktur');
+
+            if (page === 'structure') {
+                homeEl.classList.add('hidden');
+                structEl.classList.remove('hidden');
+                if (navStruct) navStruct.classList.add('bg-skyPop', 'text-brandBlue');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                structEl.classList.add('hidden');
+                homeEl.classList.remove('hidden');
+                if (navStruct) navStruct.classList.remove('bg-skyPop', 'text-brandBlue');
+                if (hash) {
+                    setTimeout(() => {
+                        const target = document.querySelector(hash);
+                        if (target) target.scrollIntoView({ behavior: 'smooth' });
+                    }, 30);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            initRevealObserver();
+            updateScrollEffects();
+        }
+
+        function renderEditInputs() {
+            const list = i18nData[currentLang].officers;
+            document.getElementById('edit-inputs-container').innerHTML = list.map(officer => `
+                <div>
+                    <label for="input-${officer.id}" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                        ${officer.badge} — <span class="font-medium normal-case text-slate-500">${officer.role}</span>
+                    </label>
+                    <input
+                        id="input-${officer.id}"
+                        type="text"
+                        value="${(officerNames[officer.id] || '').replace(/"/g, '&quot;')}"
+                        placeholder="[Isi Nama Lengkap]"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brandBlue/30 focus:border-brandBlue"
+                    >
+                </div>
+            `).join('');
+        }
+
+        function openEditModal(focusId) {
+            renderEditInputs();
+            const modal = document.getElementById('edit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            if (focusId) {
+                setTimeout(() => {
+                    const input = document.getElementById(`input-${focusId}`);
+                    if (input) input.focus();
+                }, 60);
+            }
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('edit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveOfficerNames(e) {
+            e.preventDefault();
+            Object.keys(defaultNames).forEach(key => {
+                const input = document.getElementById(`input-${key}`);
+                if (input) officerNames[key] = input.value.trim();
+            });
+            persistOfficerNames();
+            renderOrgSection();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            closeEditModal();
+        }
+
+        function resetOfficerNames() {
+            officerNames = { ...defaultNames };
+            persistOfficerNames();
+            renderEditInputs();
+            renderOrgSection();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function openJoinModal(type) {
+            const modal = document.getElementById('join-modal');
+            document.getElementById('join-form').classList.remove('hidden');
+            document.getElementById('join-success').classList.add('hidden');
+            document.getElementById('category-select').value = type;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeJoinModal() {
+            const modal = document.getElementById('join-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            document.getElementById('join-form').classList.add('hidden');
+            document.getElementById('join-success').classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        let revealObserver;
+        function initRevealObserver() {
+            if (revealObserver) revealObserver.disconnect();
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        }
+
+        let ticking = false;
+        function updateScrollEffects() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            const bar = document.getElementById('scroll-progress');
+            if (bar) bar.style.width = `${progress}%`;
+
+            const pill = document.getElementById('floating-pill');
+            if (pill) {
+                if (scrollTop > 24) pill.classList.add('scrolled');
+                else pill.classList.remove('scrolled');
+            }
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateScrollEffects);
+                ticking = true;
+            }
+        }, { passive: true });
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            const btnId = document.getElementById('btn-id');
+            const btnEn = document.getElementById('btn-en');
+            if (lang === 'id') {
+                btnId.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold transition-all bg-white text-ink shadow-sm';
+                btnEn.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold transition-all text-slate-500 hover:text-ink';
+            } else {
+                btnEn.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold transition-all bg-white text-ink shadow-sm';
+                btnId.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold transition-all text-slate-500 hover:text-ink';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18nData[lang][key]) el.textContent = i18nData[lang][key];
+            });
+
+            switchVisionTab(activeVisionTab);
+            renderBentoGrid();
+            renderTrustedInteractive();
+            renderStrategyTabs();
+            renderOrgSection();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            initRevealObserver();
+            updateScrollEffects();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setLanguage('id');
+        });
+    </script>
+</body>
+</html>
